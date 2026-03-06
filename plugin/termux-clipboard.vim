@@ -1,6 +1,6 @@
 #!/usr/bin/env vim
 " termux-clipboard.vim - Yank/Put to/from Android clipboard via Vim
-" Version: 0.0.1
+" Version: 0.0.2
 " Maintainer: S0AndS0
 " License: AGPL-3.0
 "
@@ -14,8 +14,8 @@
 
 
 ""
-" Fast finish if already loaded or Vim version is bellow target
-if exists('g:termux_clipboard__loaded') || v:version < 700
+" Fast finish if already loaded, Vim version bellow target, or Termux clipboard commands not available
+if exists('g:termux_clipboard__loaded') || v:version < 700 || executable('termux-clipboard-set') == 0 || executable('termux-clipboard-get') == 0
 	finish
 endif
 let g:termux_clipboard__loaded = 1
