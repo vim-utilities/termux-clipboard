@@ -79,14 +79,16 @@ endif
 " See: {docs} :help TextYankPost
 " See: {docs} :help job_start
 function! s:Termux_Yank()
-	if v:event['regname'] == '+' || v:event['regname'] == ''
-				silent call job_start(['termux-clipboard-set'] + [getreg(v:event['regname'])], {
-					\ 	"in_io": "null",
-					\ 	"out_io": "null",
-					\ 	"err_io": "null",
-					\ 	"stoponexit": "",
-					\ })
-	endif
+    if v:event['regname'] == '+' || v:event['regname'] == ''
+        let job = job_start(['termux-clipboard-set'], {
+                    \ 'in_io': 'pipe',
+                    \ 'out_io': 'null',
+                    \ 'err_io': 'null',
+                    \ 'stoponexit': '',
+                    \ })
+        call job_send(job, getreg(v:event['regname']))
+        call job_close(job)
+    endif
 endfunction
 
 augroup TermuxYank
