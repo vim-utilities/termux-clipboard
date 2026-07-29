@@ -128,12 +128,15 @@ ______
 
 
 
-Just use `"+y`, `"+p`, `<C-R>+` as you always do. Specifically, here's what's supported:
+Just use yank, `p`, `P`, `<C-R>+`, `<C-R><C-R>+`, `<C-R><C-O>+`, `<C-R><C-P>+` as you always do. Specifically, here's what's supported:
 
-- Any yank command that starts with `"+` (e.g. `"+yy` or `"+yiw`) in insert and visual modes.
+- Any yank command.
 - Pasting in normal and visual modes with `"+p` or `"+P`.
+- Pasting in normal and visual modes with `p` or `P`. To disable this, set `g:termux_clipboard_remap` to `1`.
 - Pasting in insert mode with `<C-R>+`, `<C-R><C-R>+`, `<C-R><C-O>+`, or `<C-R><C-P>+`.
-- Press `Z` to load Android clipboard content into unnamed reg to be used by `p`, `P`, `""p`, `""P`.
+- A new key map `Z` in normal and visual modes is added to load Android clipboard content into unnamed reg, which can be used by `p`, `P`, `""p`, `""P`.
+
+If for whatever reason you want this plugin to be present but not actually loaded, set `g:termux_clipboard_loaded` to `1` before this plugin is loaded.
 
 If you need more functionality, consider checking out [vim-fakeclip](https://github.com/kana/vim-fakeclip).
 

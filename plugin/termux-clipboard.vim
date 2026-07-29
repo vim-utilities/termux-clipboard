@@ -15,10 +15,10 @@
 
 ""
 " Fast finish if on Neovim, already loaded, Vim version bellow target, or required commands not available
-if has('nvim') || exists('g:termux_clipboard__loaded') || v:version < 700 || executable('termux-clipboard-set') == 0 || executable('termux-clipboard-get') == 0 || executable ('uuidgen') == 0
+if has('nvim') || exists('g:termux_clipboard_loaded') || v:version < 700 || executable('termux-clipboard-set') == 0 || executable('termux-clipboard-get') == 0 || executable ('uuidgen') == 0
 	finish
 endif
-let g:termux_clipboard__loaded = 1
+let g:termux_clipboard_loaded = 1
 
 ""
 " Not remap p and P when user set g:termux_clipboard_remap to 0
