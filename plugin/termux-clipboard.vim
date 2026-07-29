@@ -14,8 +14,8 @@
 
 
 ""
-" Fast finish if on Neovim, already loaded, Vim version bellow target, or Termux clipboard commands not available
-if has('nvim') || exists('g:termux_clipboard__loaded') || v:version < 700 || executable('termux-clipboard-set') == 0 || executable('termux-clipboard-get') == 0
+" Fast finish if on Neovim, already loaded, Vim version bellow target, or required commands not available
+if has('nvim') || exists('g:termux_clipboard__loaded') || v:version < 700 || executable('termux-clipboard-set') == 0 || executable('termux-clipboard-get') == 0 || executable ('uuidgen') == 0
 	finish
 endif
 let g:termux_clipboard__loaded = 1
