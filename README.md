@@ -69,6 +69,8 @@ Moreover, `uuidgen` is used in yanking (copying), which can be installed via
     apt install uuid-runtime
     ```
 
+Neovim already has Termux clipboard integrated as clipboard provider, so this plugin will not load if on Neovim.
+
 ______
 
 
