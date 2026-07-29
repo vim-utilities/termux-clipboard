@@ -21,9 +21,9 @@ endif
 let g:termux_clipboard__loaded = 1
 
 ""
-" Remap p and P only when user set g:termux_clipboard_remap to 1
+" Not remap p and P when user set g:termux_clipboard_remap to 0
 if !exists('g:termux_clipboard_remap')
-    let g:termux_clipboard_remap = 0
+    let g:termux_clipboard_remap = 1
 endif
 
 ""
