@@ -15,8 +15,11 @@
 
 ""
 " Fast finish if on Neovim, already loaded, Vim version bellow target, or required commands not available
-if has('nvim') || exists('g:termux_clipboard_loaded') || v:version < 700 || executable('termux-clipboard-set') == 0 || executable('termux-clipboard-get') == 0 || executable ('uuidgen') == 0
+if exists('g:termux_clipboard_loaded') || v:version < 700 || executable('termux-clipboard-set') == 0 || executable('termux-clipboard-get') == 0 || executable ('uuidgen') == 0
 	finish
+endif
+if has('nvim') && has('android')
+    finish
 endif
 let g:termux_clipboard_loaded = 1
 

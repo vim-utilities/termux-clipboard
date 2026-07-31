@@ -56,7 +56,7 @@ pkg install termux-api
 ```
 and the corresponding [Termux:API](https://wiki.termux.com/wiki/Termux:API) app must be installed as well.
 
-If using in proot-distro, termux-api binaries must be exposed to it, which can be done by not using `--isolated` or using `--isolated --bind /apex --bind /data/dalvik-cache --bind /system --bind /linkerconfig --bind /vendor --bind /data/data/com.termux/files/usr` when logging in.
+If using in Proot environments, termux-api binaries must be exposed to it, which can be done in proot-distro by not using `--isolated` or using `--isolated --bind /apex --bind /data/dalvik-cache --bind /system --bind /linkerconfig --bind /vendor --bind /data/data/com.termux/files/usr` when logging in.
 
 Moreover, `uuidgen` is used in yanking (copying), which can be installed via
 - Termux
@@ -69,7 +69,7 @@ Moreover, `uuidgen` is used in yanking (copying), which can be installed via
     apt install uuid-runtime
     ```
 
-Neovim already has Termux clipboard integrated as clipboard provider, so this plugin will not load if on Neovim.
+Neovim already has Termux clipboard integrated as clipboard provider, so this plugin will not load if on Neovim and on Android. However, it will still load if on Neovim, not on Android, and with termux clipboard commands available in order to support Proot environments in Termux.
 
 ______
 
