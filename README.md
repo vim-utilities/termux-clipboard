@@ -56,9 +56,9 @@ pkg install termux-api
 ```
 and the corresponding [Termux:API](https://wiki.termux.com/wiki/Termux:API) app must be installed as well.
 
-If using in Proot environments, termux-api binaries must be exposed to it, which can be done in proot-distro by not using `--isolated` or using `--isolated --bind /apex --bind /data/dalvik-cache --bind /system --bind /linkerconfig --bind /vendor --bind /data/data/com.termux/files/usr` when logging in.
+If using in Proot environments, termux-api binaries and libs, `/data/data/com.termux/files/usr/bin/termux-clipboard-get`, and `/data/data/com.termux/files/usr/bin/termux-clipboard-set` must be mounted to it, which can be done in proot-distro by not using `--isolated` or `--minimal`, or using `--isolated --bind /apex --bind /data/app --bind /data/dalvik-cache --bind /data/misc/apexdata/com.android.art/dalvik-cache --bind /linkerconfig/com.android.art/ld.config.txt --bind /linkerconfig/ld.config.txt --bind /odm --bind /plat_property_contexts --bind /product --bind /property_contexts --bind /system --bind /system_ext --bind /vendor --bind /data/data/com.termux/files/usr/bin --bind /data/data/com.termux/files/usr/libexec --bind /data/data/com.termux/files/usr/lib`. `/data/data/com.termux/files/usr/bin` doesn't need to be in `$PATH`.
 
-Moreover, `uuidgen` is used in yanking (copying), which can be installed via
+Moreover, `uuidgen` is required, which can be installed via
 - Termux
     ```bash
     pkg install uuid-utils
@@ -69,7 +69,7 @@ Moreover, `uuidgen` is used in yanking (copying), which can be installed via
     apt install uuid-runtime
     ```
 
-Neovim already has Termux clipboard integrated as clipboard provider, so this plugin will not load if on Neovim and on Android. However, it will still load if on Neovim, not on Android, and with termux clipboard commands available in order to support Proot environments in Termux.
+Neovim already has Termux clipboard integrated as clipboard provider, so this plugin will not load if on Neovim and on Android. However, it will still load if on Neovim, not on Android, and with termux clipboard commands available, in order to support Proot environments in Termux.
 
 ______
 

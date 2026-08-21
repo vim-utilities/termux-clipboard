@@ -15,7 +15,7 @@
 
 ""
 " Fast finish if on Neovim, already loaded, Vim version bellow target, or required commands not available
-if exists('g:termux_clipboard_loaded') || v:version < 700 || executable('termux-clipboard-set') == 0 || executable('termux-clipboard-get') == 0 || executable ('uuidgen') == 0
+if exists('g:termux_clipboard_loaded') || v:version < 700 || executable('/data/data/com.termux/files/usr/bin/termux-clipboard-set') == 0 || executable('/data/data/com.termux/files/usr/bin/termux-clipboard-get') == 0 || executable ('uuidgen') == 0
 	finish
 endif
 if has('nvim') && has('android')
@@ -89,7 +89,7 @@ function! s:Termux_Yank() abort
     if v:event['regname'] ==# ''
         let l:text = substitute(getreg(v:event['regname']), '\n$', '', '')
         let l:uuid = substitute(system('uuidgen'), '\n', '', '')
-        let l:cmd = "cat << '" . l:uuid . "'" . ' | termux-clipboard-set &' . "\n" . l:text . "\n" . l:uuid
+        let l:cmd = "cat << '" . l:uuid . "'" . ' | /data/data/com.termux/files/usr/bin/termux-clipboard-set &' . "\n" . l:text . "\n" . l:uuid
         call system('sh', l:cmd)
     endif
 endfunction
@@ -100,7 +100,7 @@ augroup TermuxYank
 augroup END
 
 function! s:clipboard_to_unnamed()
-	silent let @"=system('termux-clipboard-get')
+	silent let @"=system('/data/data/com.termux/files/usr/bin/termux-clipboard-get')
 endfunction
 
 function! s:put(p)
